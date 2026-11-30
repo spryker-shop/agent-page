@@ -37,6 +37,11 @@ class AgentPageRouteProviderPlugin extends AbstractRouteProviderPlugin
     public const ROUTE_NAME_AGENT_OVERVIEW = 'agent/overview';
 
     /**
+     * @uses \SprykerShop\Yves\AgentPage\Builder\AgentSecurityOptionsBuilder::ROUTE_LOGOUT
+     */
+    public const string ROUTE_NAME_AGENT_LOGOUT = 'agent_logout';
+
+    /**
      * {@inheritDoc}
      * - Adds Routes to the RouteCollection.
      *
@@ -45,6 +50,7 @@ class AgentPageRouteProviderPlugin extends AbstractRouteProviderPlugin
     public function addRoutes(RouteCollection $routeCollection): RouteCollection
     {
         $routeCollection = $this->addLoginRoute($routeCollection);
+        $routeCollection = $this->addLogoutRoute($routeCollection);
         $routeCollection = $this->addOverviewRoute($routeCollection);
 
         return $routeCollection;
@@ -54,6 +60,16 @@ class AgentPageRouteProviderPlugin extends AbstractRouteProviderPlugin
     {
         $route = $this->buildRoute('/agent/login', 'AgentPage', 'Auth', 'loginAction');
         $routeCollection->add(static::ROUTE_NAME_LOGIN, $route);
+
+        return $routeCollection;
+    }
+
+    protected function addLogoutRoute(RouteCollection $routeCollection): RouteCollection
+    {
+        // The firewall's own `agent_logout` route has no store/language prefix, so `/DE/en/agent/logout` matches only this one.
+        // The firewall logout listener answers before dispatch, so `logoutAction()` is never called and does not exist.
+        $route = $this->buildRoute('/agent/logout', 'AgentPage', 'Auth', 'logoutAction');
+        $routeCollection->add(static::ROUTE_NAME_AGENT_LOGOUT, $route);
 
         return $routeCollection;
     }
