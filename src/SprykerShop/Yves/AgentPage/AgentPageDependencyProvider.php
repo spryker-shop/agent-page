@@ -249,6 +249,8 @@ class AgentPageDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return list<\SprykerShop\Yves\AgentPageExtension\Dependency\Plugin\SessionPostImpersonationPluginInterface>
      */
     protected function getSessionPostImpersonationPlugins(): array
@@ -266,6 +268,8 @@ class AgentPageDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\SprykerShop\Yves\AgentPageExtension\Dependency\Plugin\AuthenticationHandlerPluginInterface>
      */
     protected function getAgentUserAuthenticationHandlerPlugins(): array
@@ -310,6 +314,8 @@ class AgentPageDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return list<\SprykerShop\Yves\AgentPageExtension\Dependency\Plugin\AgentLoginFormExpanderPluginInterface>
      */
     protected function getAgentLoginFormExpanderPlugins(): array
