@@ -13,13 +13,18 @@ use SprykerShop\Shared\AgentPage\AgentPageConstants;
 class AgentPageConfig extends AbstractBundleConfig
 {
     /**
+     * Specification:
+     * - Returns the path pattern of the agent firewall and of its access rule.
+     * - Matches paths in segments that start with `/agent`, e.g. `/agent/`, `/agent-widget/`, with or without a locale prefix.
+     * - Does not match `/agent/login` and paths in the `/agentic-commerce/` segment.
+     *
      * @api
      *
      * @return string
      */
     public function getAgentFirewallRegex(): string
     {
-        return $this->get(AgentPageConstants::AGENT_FIREWALL_REGEX, '\/agent(.+)?\/(?!login$).+');
+        return $this->get(AgentPageConstants::AGENT_FIREWALL_REGEX, '\/agent(?!ic-commerce\/)(.+)?\/(?!login$).+');
     }
 
     /**
